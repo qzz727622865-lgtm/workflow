@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>我的 Antigravity 学习工作流</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- ═══════════════════════════════════════════════
+     SLIDE 0 — TITLE
+════════════════════════════════════════════════ -->
+    <section class="slide active" id="slide-0">
+        <div class="bg-grid"></div>
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="title-center">
+            <div class="logo-badge">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">Antigravity</span>
+            </div>
+            <h1 class="main-title">我的<br /><span class="gradient-text">AI 学习工作流</span></h1>
+            <p class="subtitle">考研复试备考 · 全程 AI 辅助 · 本地知识库驱动</p>
+            <div class="flow-chips">
+                <span class="chip">📤 提问</span>
+                <span class="arrow-chip">→</span>
+                <span class="chip">📄 知识落盘</span>
+                <span class="arrow-chip">→</span>
+                <span class="chip">🗂 智能归档</span>
+                <span class="arrow-chip">→</span>
+                <span class="chip">🃏 Anki 卡片</span>
+                <span class="arrow-chip">→</span>
+                <span class="chip">🔍 Hybrid-RAG</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+     SLIDE 1 — Rules: study.md (always_on)
+════════════════════════════════════════════════ -->
+    <section class="slide" id="slide-1">
+        <div class="bg-grid"></div>
+        <div class="orb orb-b1"></div>
+        <div class="orb orb-b2"></div>
+        <div class="slide-layout two-col">
+            <div class="left-panel">
+                <div class="step-badge">Rules · always_on</div>
+                <h2 class="slide-title">学习助手规则<br /><span class="gradient-text">始终生效</span></h2>
+                <p class="slide-desc">
+                    Rules 文件 <code class="inline-code">study.md</code> 触发条件设为 <code
+                        class="inline-code">always_on</code>——每次对话都自动加载，无需手动触发。
+                </p>
+                <div class="rule-pills">
+                    <div class="rule-pill"><span>🇨🇳</span> 纯中文命名</div>
+                    <div class="rule-pill"><span>📋</span> 强制 YAML Frontmatter</div>
+                    <div class="rule-pill"><span>📐</span> KaTeX 合规</div>
+                    <div class="rule-pill"><span>🗑</span> 临时脚本即删</div>
+                    <div class="rule-pill"><span>�</span> 知识落盘</div>
+                    <div class="rule-pill"><span>📦</span> 暂存区机制</div>
+                </div>
+            </div>
+            <div class="right-panel">
+                <div class="code-window">
+                    <div class="cw-header">
+                        <div class="dot red"></div>
+                        <div class="dot yellow"></div>
+                        <div class="dot green"></div>
+                        <span class="cw-title">rules / study.md</span>
+                        <span class="always-on-tag">always_on</span>
+                    </div>
+                    <div class="cw-body">
+                        <div class="cl dim">---</div>
+                        <div class="cl kw">trigger<span class="cl-colon">:</span> <span class="cl-val">always_on</span>
+                        </div>
+                        <div class="cl dim">---</div>
+                        <div class="cl blank"></div>
+                        <div class="cl comment"># 学习助手规则</div>
+                        <div class="cl blank"></div>
+                        <div class="cl comment">## 一、创建与收纳</div>
+                        <div class="cl text">1. <span class="hl">纯中文命名</span>：文件名、文件夹名必须中文</div>
+                        <div class="cl text">2. <span class="hl">强制 YAML</span>：新建笔记必须含 Frontmatter</div>
+                        <div class="cl text">3. <span class="hl">临时脚本即删</span>：执行后立即 rm</div>
+                        <div class="cl text">4. <span class="hl">暂存机制</span>：新笔记先输出到 <span class="path">/学习/暂存</span>
+                        </div>
+                        <div class="cl blank"></div>
+                        <div class="cl comment">## 二、问答规范</div>
+                        <div class="cl text">5. <span class="hl">知识落盘</span>：解答后自动整理为 .md</div>
+                        <div class="cl text">6. <span class="hl">题目前置</span>：先还原题目文字置于开头</div>
+                        <div class="cl blank"></div>
+                        <div class="cl comment">## 三、呈现规范 (Anki 兼容)</div>
+                        <div class="cl text">9. <span class="hl">KaTeX 合规</span>：行内用 <span class="code-inline">$ ...
+                                $</span></div>
+                        <div class="cl text"> 块级公式<span class="hl">必须压成单行</span>防 HTML 污染</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+     SLIDE 2 — 向 AI 提问 → 知识落盘
+════════════════════════════════════════════════ -->
+    <section class="slide" id="slide-2">
+        <div class="bg-grid"></div>
+        <div class="orb orb-c1"></div>
+        <div class="orb orb-c2"></div>
+        <div class="slide-layout two-col">
+            <div class="left-panel">
+                <div class="step-badge">Step 01</div>
+                <h2 class="slide-title">提问 →<br /><span class="gradient-text">知识自动落盘</span></h2>
+                <p class="slide-desc">
+                    遇到任何不会的题，直接发给 Antigravity。<br />
+                    Rules 驱动下，AI 解答完后会自动将知识整理为结构化 <code class="inline-code">.md</code> 笔记，保存到暂存区。
+                </p>
+                <div class="path-flow">
+                    <div class="pf-step">
+                        <span class="pf-icon">💬</span>
+                        <span>用户提问</span>
+                    </div>
+                    <div class="pf-arrow">↓</div>
+                    <div class="pf-step">
+                        <span class="pf-icon">🤖</span>
+                        <span>AI 解答 + 生成 .md</span>
+                    </div>
+                    <div class="pf-arrow">↓</div>
+                    <div class="pf-step highlight-step">
+                        <span class="pf-icon">📂</span>
+                        <span><code class="inline-code">/学习/暂存</code></span>
+                    </div>
+                </div>
+            </div>
+            <div class="right-panel">
+                <div class="chat-window">
+                    <div class="chat-header">
+                        <div class="dot red"></div>
+                        <div class="dot yellow"></div>
+                        <div class="dot green"></div>
+                        <span class="chat-title">Antigravity</span>
+                    </div>
+                    <div class="chat-body">
+                        <div class="msg user">
+                            <div class="avatar user-avatar">我</div>
+                            <div class="bubble user-bubble">
+                                LC 振荡器的稳定条件是什么？相位平衡和振幅平衡分别指什么？
+                            </div>
+                        </div>
+                        <div class="msg ai">
+                            <div class="avatar ai-avatar">⚡</div>
+                            <div class="bubble ai-bubble">
+                                <div class="ai-meta">📋 Rules 已加载 · always_on</div>
+                                好的！解答完成后我会把这份笔记落盘到 <span class="tag">/学习/暂存</span>…
+                                <div class="ai-note">✅ 已生成 → <span class="tag">LC振荡器稳定条件.md</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Generated file preview -->
+                <div class="mini-file-card">
+                    <div class="mfc-icon">📄</div>
+                    <div class="mfc-info">
+                        <div class="mfc-name">LC振荡器稳定条件.md</div>
+                        <div class="mfc-path">/Users/solan/学习/暂存/</div>
+                    </div>
+                    <div class="mfc-badge">新建</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+     SLIDE 3 — 生成笔记内容 (KaTeX + YAML)
+════════════════════════════════════════════════ -->
+    <section class="slide" id="slide-3">
+        <div class="bg-grid"></div>
+        <div class="orb orb-d1"></div>
+        <div class="orb orb-d2"></div>
+        <div class="slide-layout two-col">
+            <div class="left-panel">
+                <div class="step-badge">Step 02</div>
+                <h2 class="slide-title">结构化<br /><span class="gradient-text">Markdown 笔记</span></h2>
+                <p class="slide-desc">
+                    笔记严格遵循 Rules 规范：中文标题、YAML 元数据、KaTeX 公式压单行，确保 Anki 完美兼容。
+                </p>
+                <div class="spec-list">
+                    <div class="spec-item"><span class="spec-dot green-dot"></span>文件名纯中文</div>
+                    <div class="spec-item"><span class="spec-dot green-dot"></span>YAML tags 全中文</div>
+                    <div class="spec-item"><span class="spec-dot green-dot"></span>行内公式用 <code
+                            class="inline-code">$ $</code></div>
+                    <div class="spec-item"><span class="spec-dot green-dot"></span>块级公式压成单行</div>
+                    <div class="spec-item"><span class="spec-dot green-dot"></span>题目还原置于正文开头</div>
+                </div>
+            </div>
+            <div class="right-panel">
+                <div class="md-preview">
+                    <div class="md-header">
+                        <div class="dot red"></div>
+                        <div class="dot yellow"></div>
+                        <div class="dot green"></div>
+                        <span class="md-filename">LC振荡器稳定条件.md</span>
+                    </div>
+                    <div class="md-body">
+                        <div class="md-yaml">
+                            <div class="yaml-line dim">---</div>
+                            <div class="yaml-line"><span class="yk">title</span>: <span class="yv">LC振荡器稳定条件</span>
+                            </div>
+                            <div class="yaml-line"><span class="yk">tags</span>:</div>
+                            <div class="yaml-line indent"><span class="yv">- 通信电子线路</span></div>
+                            <div class="yaml-line indent"><span class="yv">- 振荡器</span></div>
+                            <div class="yaml-line"><span class="yk">date</span>: <span class="yv">2026-02-21</span>
+                            </div>
+                            <div class="yaml-line dim">---</div>
+                        </div>
+                        <div class="md-line h1">## LC 振荡器稳定条件</div>
+                        <div class="md-line h2">### 题目</div>
+                        <div class="md-line text muted">LC 振荡器的稳定条件是什么…</div>
+                        <div class="md-line h2">### 核心条件</div>
+                        <div class="md-line formula">
+                            <span class="f-label">相位平衡：</span><code>$\varphi_A + \varphi_F = 2n\pi$</code>
+                        </div>
+                        <div class="md-line formula">
+                            <span class="f-label">振幅平衡：</span><code>$|\dot A \dot F|=1$</code>
+                            <span class="f-note">← 单行压缩，Anki 兼容 ✓</span>
+                        </div>
+                        <div class="md-line h2">### 总结</div>
+                        <div class="md-line text muted">起振条件 $|\dot A \dot F|>1$，稳幅后恢复…</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+     SLIDE 4 — Workflow: organize_study_notes
+════════════════════════════════════════════════ -->
+    <section class="slide" id="slide-4">
+        <div class="bg-grid"></div>
+        <div class="orb orb-e1"></div>
+        <div class="slide-layout center-layout">
+            <div class="step-badge">Workflow · turbo-all</div>
+            <h2 class="slide-title">organize_study_notes<br /><span class="gradient-text">一键智能归档</span></h2>
+            <p class="slide-desc" style="max-width:700px">全程自动执行，标注了 <code
+                    class="inline-code">// turbo-all</code>，每步无需确认</p>
+
+            <div class="workflow-steps">
+                <div class="ws-item">
+                    <div class="ws-num">第一步</div>
+                    <div class="ws-icon">🔍</div>
+                    <div class="ws-title">分析内容</div>
+                    <div class="ws-desc">view_file 阅读笔记<br />判断科目 + 专题<br />补充 YAML 元数据</div>
+                </div>
+                <div class="ws-connector">
+                    <div class="ws-line"></div>
+                </div>
+                <div class="ws-item">
+                    <div class="ws-num">第二步</div>
+                    <div class="ws-icon">🎯</div>
+                    <div class="ws-title">确定路径</div>
+                    <div class="ws-desc">笔试 / 面试分类<br />list_dir 找专题文件夹<br />必要时新建序号文件夹</div>
+                </div>
+                <div class="ws-connector">
+                    <div class="ws-line"></div>
+                </div>
+                <div class="ws-item">
+                    <div class="ws-num">第三步</div>
+                    <div class="ws-icon">📦</div>
+                    <div class="ws-title">打包移动</div>
+                    <div class="ws-desc">必须先打包到<br />同名容器文件夹<br />再 mv 到目标路径</div>
+                </div>
+                <div class="ws-connector">
+                    <div class="ws-line"></div>
+                </div>
+                <div class="ws-item">
+                    <div class="ws-num">第四步</div>
+                    <div class="ws-icon">🗺</div>
+                    <div class="ws-title">更新 MOC</div>
+                    <div class="ws-desc">python3 generate_mocs.py<br />自动重建知识地图<br />README.md 同步更新</div>
+                </div>
+            </div>
+
+            <div class="dir-tree">
+                <div class="dt-header">📁 最终归档结构</div>
+                <div class="dt-body">
+                    <div class="dt-line"><span class="dt-icon">📁</span> 学习笔记/复试/</div>
+                    <div class="dt-line indent"><span class="dt-icon">📁</span> 笔试/</div>
+                    <div class="dt-line indent2"><span class="dt-icon">📁</span> 通信电子线路/</div>
+                    <div class="dt-line indent3"><span class="dt-icon">📁</span> 01_小信号与高频功放/</div>
+                    <div class="dt-line indent4"><span class="dt-icon">�</span> LC振荡器稳定条件/ <span
+                            class="new-badge">NEW</span></div>
+                    <div class="dt-line indent5"><span class="dt-icon">📄</span> LC振荡器稳定条件.md</div>
+                    <div class="dt-line indent"><span class="dt-icon">📁</span> 面试/</div>
+                    <div class="dt-line indent2 dim"><span class="dt-icon">📁</span> 01_综合素质与外语交流/ …</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+     SLIDE 5 — 真实笔记展示
+════════════════════════════════════════════════ -->
+    <!-- ═══════════════════════════════════════════════
+     SLIDE 5 — 知识收口：Obsidian 门户
+════════════════════════════════════════════════ -->
+    <section class="slide" id="slide-5">
+        <div class="bg-grid"></div>
+        <div class="orb orb-r1"></div>
+        <div class="orb orb-r2"></div>
+        <div class="slide-layout two-col">
+            <div class="left-panel">
+                <div class="step-badge">知识收口 · 门户</div>
+                <h2 class="slide-title">Obsidian<br /><span class="gradient-text">备考门户 (README)</span></h2>
+                <p class="slide-desc">归档后的笔记不再是孤岛。通过自动维护的 README，我能一眼看到笔试、面试、运维的全貌。</p>
+                <div class="real-stats">
+                    <div class="rs-item">
+                        <div class="rs-num">11</div>
+                        <div class="rs-label">专题<br />分类</div>
+                    </div>
+                    <div class="rs-item">
+                        <div class="rs-num">150+</div>
+                        <div class="rs-label">知识点<br />解析</div>
+                    </div>
+                </div>
+            </div>
+            <div class="right-panel">
+                <div class="obsidian-app">
+                    <div class="obs-sidebar">
+                        <div class="obs-tree">
+                            <div class="tree-item"><span class="tree-icon">📂</span> 01_复试_电子线路</div>
+                            <div class="tree-item"><span class="tree-icon">📂</span> 02_复试_信号处理</div>
+                            <div class="tree-item active"><span class="tree-icon">📄</span> README.md</div>
+                            <div class="tree-item"><span class="tree-icon">📄</span> 通信电子线路_MOC</div>
+                            <div class="tree-item"><span class="tree-icon">📂</span> 09_混频器</div>
+                        </div>
+                    </div>
+                    <div class="obs-main">
+                        <div class="obs-header">
+                            <span class="obs-tab active">README.md</span>
+                        </div>
+                        <div class="obs-content readme-content">
+                            <h1 class="readme-title">🏛 复试：笔试知识导览 (Written Test)</h1>
+                            <div class="moc-section">
+                                <div class="moc-item">🔗 <span class="moc-link">通信电子线路_MOC</span></div>
+                                <div class="moc-desc">侧重：高频、非线性电路、调制解调。</div>
+                                <div class="moc-item">🔗 <span class="moc-link">数字信号处理_MOC</span></div>
+                                <div class="moc-desc">侧重：滤波器设计、快速傅里叶变换。</div>
+                            </div>
+                            <h1 class="readme-title">🎓 复试：面试实战导览 (Interview)</h1>
+                            <div class="moc-section">
+                                <div class="moc-item">🖋 <span class="moc-link">面试综合_MOC</span></div>
+                                <div class="moc-desc">涵盖：专业英语、综合素质问答、设计框图。</div>
+                            </div>
+                            <h1 class="readme-title">🛠 运维与 Wiki</h1>
+                            <div class="moc-section">
+                                <div class="moc-item">⚙️ <span class="moc-link">自动化整理工作流 (organize_study_notes)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+     SLIDE 6 — 深挖细节：真实笔记展示
+════════════════════════════════════════════════ -->
+    <section class="slide" id="slide-6">
+        <div class="bg-grid"></div>
+        <div class="orb orb-r3"></div>
+        <div class="slide-layout two-col">
+            <div class="left-panel">
+                <div class="step-badge">知识密度 · 细节</div>
+                <h2 class="slide-title">深挖细节：<br /><span class="gradient-text">高质量知识落盘</span></h2>
+                <p class="slide-desc">每篇笔记都带有完整的 YAML 元数据、自动生成的标签，以及结构化的解析。这是真正的知识复利。</p>
+                <div class="file-path-badge"><span>📁</span><span>复试/笔试/通信电子线路/09_混频器/副波道干扰实例分析.md</span></div>
+            </div>
+            <div class="right-panel">
+                <div class="obsidian-app">
+                    <div class="obs-sidebar">
+                        <div class="obs-tree">
+                            <div class="tree-item open">
+                                <span class="tree-icon">📂</span> 09_混频器
+                                <div class="tree-sub">
+                                    <div class="tree-item active"><span class="tree-icon">📄</span> 副波道干扰实例分析</div>
+                                    <div class="tree-item"><span class="tree-icon">📄</span> 互调干扰原理</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="obs-main">
+                        <div class="obs-header">
+                            <span class="obs-tab">README.md</span>
+                            <span class="obs-tab active">副波道干扰实例分析.md</span>
+                        </div>
+                        <div class="obs-content">
+                            <div class="obs-properties">
+                                <div class="prop-row"><span class="prop-label">tags</span>
+                                    <div class="prop-val-tags"><span class="obs-tag">通信电子线路</span><span
+                                            class="obs-tag">混频器</span></div>
+                                </div>
+                                <div class="prop-row"><span class="prop-label">date</span><span
+                                        class="prop-val">2026/02/21</span></div>
+                            </div>
+                            <h2 class="obs-h1">一、核心逻辑：谁在“欺骗”收音机？</h2>
+                            <p class="obs-p">只需要记住一句话：<strong>喇叭只听“中频门”（465kHz）传送的声音</strong>。</p>
+                            <ol class="obs-ol">
+                                <li><strong>正常情况</strong>：信号 1090kHz 与 1555kHz 本振混频，输出 465kHz 中频，顺利通过。</li>
+                                <li><strong>干扰情况</strong>：外界 1323kHz 信号，通过两倍频组合 $|2f_L - 2f_n| \approx 464\text{kHz}$。
+                                </li>
+                                <li><strong>结论</strong>：中频门分辨不出 464 和 465，干扰信号成功“伪装”成中频进入后级。</li>
+                            </ol>
+                            <div class="obs-summary">
+                                💡 <strong>Antigravity 点评</strong>：副波道干扰的本质是非线性组合频率刚好落入中频带宽内。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+     SLIDE 6 — 选中文字→Chat 对比 Web AI
+════════════════════════════════════════════════ -->
+    <section class="slide" id="slide-7">
+        <div class="bg-grid"></div>
+        <div class="orb orb-s1"></div>
+        <div class="orb orb-s2"></div>
+        <div class="slide-layout center-layout" style="gap:.8rem">
+            <div class="step-badge">Antigravity 核心优势</div>
+            <h2 class="slide-title" style="font-size:2.1rem; margin-bottom:.3rem">选中文字 → 直接问 AI<br /><span
+                    class="gradient-text">告别繁琐的复制粘贴</span></h2>
+            <div class="compare-row">
+                <div class="compare-side bad-side">
+                    <div class="compare-label bad-label">😩 以前用网页 AI</div>
+                    <div class="compare-steps">
+                        <div class="cmp-step bad-step"><span class="cmp-num">1</span>
+                            <div>
+                                <div class="cmp-title">看到不懂的笔记内容</div>
+                                <div class="cmp-sub">打开文件，定位到那段文字...</div>
+                            </div>
+                        </div>
+                        <div class="cmp-step bad-step"><span class="cmp-num">2</span>
+                            <div>
+                                <div class="cmp-title">Ctrl+C 复制文字</div>
+                                <div class="cmp-sub">还要小心不要多选或漏选</div>
+                            </div>
+                        </div>
+                        <div class="cmp-step bad-step"><span class="cmp-num">3</span>
+                            <div>
+                                <div class="cmp-title">Alt+Tab 切到浏览器</div>
+                                <div class="cmp-sub">打开 ChatGPT / 文心一言 / Kimi…</div>
+                            </div>
+                        </div>
+                        <div class="cmp-step bad-step"><span class="cmp-num">4</span>
+                            <div>
+                                <div class="cmp-title">粘贴 + 手写上下文</div>
+                                <div class="cmp-sub">忍受复杂的公式粘贴后极其抽象的格式…</div>
+                            </div>
+                        </div>
+                        <div class="cmp-step bad-step"><span class="cmp-num">5</span>
+                            <div>
+                                <div class="cmp-title">AI 不了解你的背景</div>
+                                <div class="cmp-sub">回答太泛，还要追问、再补充上下文</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="compare-verdict bad-verdict">⏱ 浪费 3–5 分钟，思路全断了</div>
+                </div>
+                <div class="compare-divider">
+                    <div class="cd-line"></div>
+                    <div class="cd-vs">VS</div>
+                    <div class="cd-line"></div>
+                </div>
+                <div class="compare-side good-side">
+                    <div class="compare-label good-label">⚡ Antigravity</div>
+                    <div class="compare-steps">
+                        <div class="cmp-step good-step"><span class="cmp-num-g">1</span>
+                            <div>
+                                <div class="cmp-title">在编辑器里看到不懂的地方</div>
+                                <div class="cmp-sub">正在阅读自己的 .md 笔记文件</div>
+                            </div>
+                        </div>
+                        <div class="cmp-step good-step"><span class="cmp-num-g">2</span>
+                            <div>
+                                <div class="cmp-title">鼠标选中那段文字</div>
+                                <div class="cmp-sub" style="color:#34d399">右键 → 「Ask Antigravity」</div>
+                            </div>
+                        </div>
+                        <div class="cmp-step good-step"><span class="cmp-num-g">✓</span>
+                            <div>
+                                <div class="cmp-title">AI 已读取笔记 + 选中内容</div>
+                                <div class="cmp-sub" style="color:#34d399">无需切窗口，无需写上下文</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mini-editor">
+                        <div class="me-line dim">…非线性效应，当本振 $f_L$ 和干扰</div>
+                        <div class="me-line">信号 $f_n$ 一起进入混频器时，</div>
+                        <div class="me-line me-selected">它们各自的谐波也会发生相互混频</div>
+                        <div class="me-line me-selected">——这就是副波道干扰的根源。</div>
+                        <div class="me-line dim">凡是满足 $|pf_L ± qf_n| ≈ f_I$ …</div>
+                        <div class="me-ctx-menu">
+                            <div class="me-ctx-item">Edit <span class="me-key">⌘I</span></div>
+                            <div class="me-ctx-item me-ctx-active">Chat <span class="me-key">⌘L</span></div>
+                            <div class="me-ctx-item">…</div>
+                        </div>
+                    </div>
+                    <div class="mock-chat-input">
+                        <div class="mci-ref">
+                            <span class="mci-icon">M⬇</span>
+                            <span class="mci-filename">混频器原理.md</span>
+                            <span class="mci-line">#L43</span>
+                        </div>
+                        <div class="mci-placeholder-row">
+                            <div class="mci-placeholder">通过这几行解释一下混频干扰…</div>
+                            <div class="mci-controls">
+                                <span>Fast</span>
+                                <span>Gemini 3 Flash</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="compare-verdict good-verdict">⚡ 10 秒内精准回答，思路不中断</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+     SLIDE 7 — Anki 今昔对比
+════════════════════════════════════════════════ -->
+    <section class="slide" id="slide-8">
+        <div class="bg-grid"></div>
+        <div class="orb orb-f1"></div>
+        <div class="orb orb-f2"></div>
+        <div class="slide-layout center-layout" style="gap:.8rem">
+            <div class="step-badge">Anki 错题卡片 · 今昔对比</div>
+            <h2 class="slide-title" style="font-size:2.1rem; margin-bottom:.3rem">截图 vs KaTeX 文本<br /><span
+                    class="gradient-text">不只是好看，而是 AI 能不能读懂</span></h2>
+
+            <div class="compare-row">
+                <!-- LEFT: 以前 -->
+                <div class="compare-side bad-side">
+                    <div class="compare-label bad-label">📸 以前：截图公式</div>
+                    <!-- Fake old Anki card with screenshot formula -->
+                    <div class="old-anki-card">
+                        <div class="oac-header">Anki · 背面</div>
+                        <div class="oac-body">
+                            <div class="oac-text">根据幅度调制原理，边带幅度与载波幅度的关系：</div>
+                            <!-- Simulated screenshot block -->
+                            <div class="formula-screenshot">
+                                <div class="fss-inner">
+                                    <span class="fss-math">U<sub>sm</sub> = ½ m<sub>a</sub> U<sub>cm</sub></span>
+                                </div>
+                                <div class="fss-label">📷 截图</div>
+                            </div>
+                            <div class="oac-text" style="margin-top:.5rem; color:#94a3b8; font-size:.75rem">以 L
+                                为核心来看电容！！！！！ C总 =<br />（C4 C5 C6串联） 并 C7 并 （C8C9 串联）</div>
+                            <div class="formula-screenshot" style="margin-top:.4rem">
+                                <div class="fss-inner">
+                                    <span class="fss-math">1/C<sub>left</sub> = 1/C<sub>6</sub> + 1/C<sub>4</sub> +
+                                        1/C<sub>5</sub></span>
+                                </div>
+                                <div class="fss-label">📷 截图</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="compare-verdict bad-verdict">🤖 AI：「我看不到图片里写了什么」<br /><span
+                            style="font-size:.73rem; font-weight:400">无法检索、无法分析弱点、无法出题</span></div>
+                </div>
+
+                <!-- DIVIDER -->
+                <div class="compare-divider">
+                    <div class="cd-line"></div>
+                    <div class="cd-vs"
+                        style="background: rgba(239,68,68,.12); color:#f87171; border-color:rgba(239,68,68,.3); font-size:.6rem; padding:.4rem .5rem; text-align:center; line-height:1.3">
+                        AI<br />无法<br />分析<br />截图</div>
+                    <div class="cd-line"></div>
+                </div>
+
+                <!-- RIGHT: 现在 -->
+                <div class="compare-side good-side">
+                    <div class="compare-label good-label">⚡ 现在：KaTeX 文本公式</div>
+                    <!-- New Anki card with KaTeX -->
+                    <div class="new-anki-card">
+                        <div class="nac-header">
+                            <span>Anki · 背面</span>
+                            <div class="anki-tags" style="margin:0"><span class="atag">通信电子线路</span><span
+                                    class="atag">幅度调制</span></div>
+                        </div>
+                        <div class="nac-body">
+                            <div class="nac-text">边带幅度与载波幅度的关系：</div>
+                            <div class="nac-formula" id="katex-new-1">$$U_{sm} = \frac{1}{2} m_a U_{cm}$$</div>
+                            <div class="nac-note">💡 调制度 $m_a$ 越大，边带越强</div>
+                            <div class="nac-formula" id="katex-new-2">$$\frac{1}{C_\Sigma} = \frac{1}{C_4} +
+                                \frac{1}{C_5} + \frac{1}{C_6}$$</div>
+                        </div>
+                    </div>
+                    <div class="compare-verdict good-verdict">🤖 AI：「找到了！边带幅度相关笔记 3 篇」<br /><span
+                            style="font-size:.73rem; font-weight:400">可检索 · 可分析弱点 · 可针对出题</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+     SLIDE 8 — Workflow: query_knowledge_base (Hybrid-RAG)
+════════════════════════════════════════════════ -->
+    <section class="slide" id="slide-9">
+        <div class="bg-grid"></div>
+        <div class="orb orb-g1"></div>
+        <div class="orb orb-g2"></div>
+        <div class="slide-layout center-layout">
+            <div class="step-badge">Workflow · Hybrid-RAG</div>
+            <h2 class="slide-title">query_knowledge_base<br /><span class="gradient-text">本地知识库检索</span></h2>
+            <p class="slide-desc" style="max-width:680px">以本地笔记为基石，AI 知识为辅佐。先挖本地，再延伸外部，最后反哺入库</p>
+
+            <div class="rag-flow">
+                <div class="rag-phase local">
+                    <div class="rp-label">🔍 深度检索 (Local)</div>
+                    <div class="rp-steps">
+                        <div class="rp-step">提取 1-3 个核心概念</div>
+                        <div class="rp-step">view_file 读 <code class="inline-code">README.md</code> 定位学科</div>
+                        <div class="rp-step">grep_search 搜索 → view_file 阅读</div>
+                        <div class="rp-step">未果 → 换近义词二次搜索</div>
+                    </div>
+                </div>
+                <div class="rag-arrow">→</div>
+                <div class="rag-phase merge">
+                    <div class="rp-label">🧠 知识融合输出</div>
+                    <div class="rp-steps">
+                        <div class="rp-step note-src">📓 优先引用本地笔记 + 注明出处</div>
+                        <div class="rp-step ai-src">🌐 AI 扩展（明确标识）</div>
+                        <div class="rp-step">笔记有偏差 → 温和纠正</div>
+                    </div>
+                </div>
+                <div class="rag-arrow">→</div>
+                <div class="rag-phase feedback">
+                    <div class="rp-label">📥 知识反哺</div>
+                    <div class="rp-steps">
+                        <div class="rp-step">生成补充 Markdown 片段</div>
+                        <div class="rp-step">建议放入具体笔记文件</div>
+                        <div class="rp-step green-step">知识库持续增长 ✓</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rag-example">
+                <div class="re-header">
+                    <span>💬</span> <span>触发示例：<code class="inline-code">/query 混频器镜像频率</code></span>
+                </div>
+                <div class="re-body">
+                    <div class="re-step"><span class="re-num">1</span> 读 README.md → 定位：通信电子线路 / 02_混频与解调</div>
+                    <div class="re-step"><span class="re-num">2</span> grep_search "镜像" → 找到「混频器原理.md」</div>
+                    <div class="re-step"><span class="re-num">3</span> 输出：📓 引用你的笔记内容 + 🌐 AI 补充旁路滤波器设计</div>
+                    <div class="re-step green-re"><span class="re-num">4</span> 建议补充：「旁路滤波器」片段 → 追加到「混频器原理.md」</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+     SLIDE 9 — SUMMARY
+════════════════════════════════════════════════ -->
+    <section class="slide" id="slide-10">
+        <div class="bg-grid"></div>
+        <div class="orb orb-h1"></div>
+        <div class="orb orb-h2"></div>
+        <div class="orb orb-h3"></div>
+        <div class="slide-layout center-layout">
+            <h2 class="slide-title" style="font-size:2.2rem; margin-bottom:0.5rem">完整工作流回顾</h2>
+            <p class="slide-desc" style="margin-bottom:2.5rem">2 个 Rules + 2 个 Workflow，把「刷题」变成「建造知识库」</p>
+
+            <div class="summary-steps">
+                <div class="ss-item">
+                    <div class="ss-num">Rules</div>
+                    <div class="ss-icon">⚙️</div>
+                    <div class="ss-text">study.md</div>
+                    <div class="ss-sub">always_on 自动生效</div>
+                </div>
+                <div class="ss-arrow">→</div>
+                <div class="ss-item">
+                    <div class="ss-num">Step 1</div>
+                    <div class="ss-icon">📤</div>
+                    <div class="ss-text">提问</div>
+                    <div class="ss-sub">知识自动落盘<br />→ /暂存</div>
+                </div>
+                <div class="ss-arrow">→</div>
+                <div class="ss-item">
+                    <div class="ss-num">Step 2</div>
+                    <div class="ss-icon">📄</div>
+                    <div class="ss-text">结构化笔记</div>
+                    <div class="ss-sub">YAML + KaTeX<br />Anki 兼容</div>
+                </div>
+                <div class="ss-arrow">→</div>
+                <div class="ss-item">
+                    <div class="ss-num">Workflow 1</div>
+                    <div class="ss-icon">🗂</div>
+                    <div class="ss-text">归档</div>
+                    <div class="ss-sub">turbo-all<br />4步自动完成</div>
+                </div>
+                <div class="ss-arrow">→</div>
+                <div class="ss-item">
+                    <div class="ss-num">Step 3</div>
+                    <div class="ss-icon">🃏</div>
+                    <div class="ss-text">Anki 卡片</div>
+                    <div class="ss-sub">KaTeX 压单行<br />导入即用</div>
+                </div>
+                <div class="ss-arrow">→</div>
+                <div class="ss-item">
+                    <div class="ss-num">Workflow 2</div>
+                    <div class="ss-icon">🔍</div>
+                    <div class="ss-text">Hybrid-RAG</div>
+                    <div class="ss-sub">本地优先<br />知识持续反哺</div>
+                </div>
+            </div>
+
+            <div class="system-info">
+                <div class="si-item">
+                    <span class="si-icon">📁</span>
+                    <div>
+                        <div class="si-label">知识库根目录</div>
+                        <code class="inline-code">/Users/solan/学习笔记</code>
+                    </div>
+                </div>
+                <div class="si-item">
+                    <span class="si-icon">📦</span>
+                    <div>
+                        <div class="si-label">暂存区</div>
+                        <code class="inline-code">/Users/solan/学习/暂存</code>
+                    </div>
+                </div>
+                <div class="si-item">
+                    <span class="si-icon">🗺</span>
+                    <div>
+                        <div class="si-label">知识地图</div>
+                        <code class="inline-code">generate_mocs.py</code>
+                    </div>
+                </div>
+            </div>
+
+            <div class="final-cta">
+                <span class="cta-icon">⚡</span>
+                <span>Powered by <strong>Antigravity</strong> · 考研复试备考加速器</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation -->
+    <nav class="nav-bar">
+        <button class="nav-btn" id="prev-btn" onclick="changeSlide(-1)">← 上一页</button>
+        <div class="slide-dots" id="dots"></div>
+        <button class="nav-btn primary" id="next-btn" onclick="changeSlide(1)">下一页 →</button>
+    </nav>
+    <div class="slide-counter" id="counter">1 / 10</div>
+
+    <!-- KaTeX -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
